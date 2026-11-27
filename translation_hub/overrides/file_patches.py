@@ -161,6 +161,10 @@ def revert_sidebar_item_html() -> str:
 
 def _trigger_asset_rebuild():
 	"""Trigger asset rebuild to apply HTML template changes."""
+	if os.environ.get("TRANSLATION_HUB_SKIP_ASSET_REBUILD", "").lower() in ("1", "true", "yes"):
+		print("[translation_hub] ⏭ Skipping asset rebuild (TRANSLATION_HUB_SKIP_ASSET_REBUILD=1)")
+		return
+
 	try:
 		import subprocess
 
